@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "JSON Code",
+  "short_name": "JSON Code",
+  "description": "__MSG_description__",
+  "homepage_url": "https://github.com/undefined29/json-code",
+  "default_locale": "en",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "JSON Code",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["detector.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": {
+    "page": "editor.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "open-editor": {
+      "description": "__MSG_openEditor__"
+    }
+  },
+  "permissions": ["storage", "unlimitedStorage", "scripting", "contextMenus", "clipboardRead", "clipboardWrite", "alarms"],
+  "host_permissions": ["<all_urls>"]
+}

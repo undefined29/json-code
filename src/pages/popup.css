@@ -1,0 +1,135 @@
+:root {
+  --background: #1f2428;
+  --foreground: #d1d5da;
+  --muted: #959da5;
+  --hover: #282e34;
+  --input: #2f363d;
+  --accent: #176f2c;
+  --accent-text: #ffffff;
+  --edge: color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+
+body {
+  width: 290px;
+  margin: 0;
+  padding: 6px 4px;
+  background: var(--background);
+  color: var(--foreground);
+  font: 13px/1.4 'Segoe WPC', 'Segoe UI', system-ui, sans-serif;
+  cursor: default;
+  user-select: none;
+}
+
+.codicon {
+  display: inline-block;
+  font: 16px/1 codicon;
+}
+
+.codicon-json::before {
+  content: '\eb0f';
+}
+
+.codicon-new-window::before {
+  content: '\eb23';
+}
+
+.codicon-cloud-download::before {
+  content: '\eac2';
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 8px;
+}
+
+.jc-logo {
+  width: 18px;
+  height: 18px;
+}
+
+.version {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.row,
+.link {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 4px;
+}
+
+.row {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+label.row:has(input) {
+  cursor: pointer;
+}
+
+label.row:has(input):hover {
+  background: var(--hover);
+}
+
+select {
+  width: 175px;
+  height: 26px;
+  padding: 2px 4px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--input);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+option {
+  background: var(--input);
+}
+
+hr {
+  margin: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--edge);
+}
+
+.link {
+  gap: 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.link:hover {
+  background: var(--hover);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}

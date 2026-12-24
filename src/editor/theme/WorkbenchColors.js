@@ -1,0 +1,102 @@
+import { oneOf, registerColor, transparent } from 'monaco-editor/platform/theme/common/colorUtils.js';
+import 'monaco-editor/platform/theme/common/colors/editorColors.js';
+import 'monaco-editor/platform/theme/common/colors/listColors.js';
+
+const contrast = (dark, light) => ({ dark, light, hcDark: 'contrastBorder', hcLight: 'contrastBorder' });
+const plain = (dark, light) => ({ dark, light, hcDark: null, hcLight: null });
+const both = (value, highContrast) => ({ dark: value, light: value, hcDark: highContrast, hcLight: highContrast });
+const opaque = (value, background) => ({ op: 3, value, background });
+
+const COLORS = {
+  'tab.activeBackground': 'editor.background',
+  'tab.inactiveBackground': plain('#2D2D2D', '#ECECEC'),
+  'tab.activeForeground': { dark: '#FFFFFF', light: '#333333', hcDark: '#FFFFFF', hcLight: '#292929' },
+  'tab.inactiveForeground': { dark: transparent('tab.activeForeground', 0.5), light: transparent('tab.activeForeground', 0.7), hcDark: '#FFFFFF', hcLight: '#292929' },
+  'tab.hoverBackground': null,
+  'tab.hoverForeground': null,
+  'tab.border': contrast('#252526', '#F3F3F3'),
+  'tab.divider': 'tab.border',
+  'tab.activeBorder': null,
+  'tab.activeBorderTop': { dark: null, light: null, hcDark: null, hcLight: '#B5200D' },
+  'editorGroupHeader.tabsBackground': plain('#252526', '#F3F3F3'),
+  'editorGroupHeader.tabsBorder': null,
+  'editorGroupHeader.border': contrast(null, null),
+  'editorGroup.border': contrast('#444444', '#E7E7E7'),
+  'editorGroup.dropBackground': plain('#53595D80', '#2677CB2E'),
+  'statusBar.foreground': { dark: '#FFFFFF', light: '#FFFFFF', hcDark: '#FFFFFF', hcLight: 'editor.foreground' },
+  'statusBar.background': plain('#007ACC', '#007ACC'),
+  'statusBar.border': contrast(null, null),
+  'statusBarItem.activeBackground': { dark: '#FFFFFF2E', light: '#FFFFFF2E', hcDark: '#FFFFFF2E', hcLight: '#0000002E' },
+  'statusBarItem.hoverBackground': { dark: '#FFFFFF1F', light: '#0000001F', hcDark: '#000000', hcLight: '#FFFFFF' },
+  'statusBarItem.hoverForeground': 'statusBar.foreground',
+  'statusBarItem.errorBackground': { dark: '#c72e0f', light: '#c72e0f', hcDark: null, hcLight: '#B5200D' },
+  'statusBarItem.errorForeground': '#FFFFFF',
+  'statusBarItem.remoteBackground': 'activityBarBadge.background',
+  'statusBarItem.remoteForeground': 'activityBarBadge.foreground',
+  'activityBar.background': { dark: '#333333', light: '#2C2C2C', hcDark: '#000000', hcLight: '#FFFFFF' },
+  'activityBar.foreground': { dark: '#FFFFFF', light: '#FFFFFF', hcDark: '#FFFFFF', hcLight: 'editor.foreground' },
+  'activityBar.inactiveForeground': { dark: transparent('activityBar.foreground', 0.4), light: transparent('activityBar.foreground', 0.4), hcDark: '#FFFFFF', hcLight: 'editor.foreground' },
+  'activityBar.border': contrast(null, null),
+  'activityBar.activeBorder': contrast('activityBar.foreground', 'activityBar.foreground'),
+  'activityBar.activeBackground': null,
+  'activityBarBadge.background': { dark: '#007ACC', light: '#007ACC', hcDark: '#000000', hcLight: '#0F4A85' },
+  'activityBarBadge.foreground': '#FFFFFF',
+  'panel.border': contrast('#80808059', '#80808059'),
+  'sideBar.background': { dark: '#252526', light: '#F3F3F3', hcDark: '#000000', hcLight: '#FFFFFF' },
+  'sideBar.foreground': null,
+  'sideBar.border': contrast(null, null),
+  'sideBarTitle.foreground': 'sideBar.foreground',
+  'sideBarSectionHeader.background': plain('#80808033', '#80808033'),
+  'sideBarSectionHeader.foreground': 'sideBar.foreground',
+  'sideBarSectionHeader.border': 'contrastBorder',
+  'notificationToast.border': contrast('widget.border', 'widget.border'),
+  'notifications.foreground': 'editorWidget.foreground',
+  'notifications.background': 'editorWidget.background',
+  'notificationLink.foreground': 'textLink.foreground',
+  'notificationsErrorIcon.foreground': 'editorError.foreground',
+  'notificationsWarningIcon.foreground': 'editorWarning.foreground',
+  'notificationsInfoIcon.foreground': 'editorInfo.foreground',
+  'settings.headerForeground': { dark: '#e7e7e7', light: '#444444', hcDark: '#ffffff', hcLight: '#292929' },
+  'settings.modifiedItemIndicator': { dark: '#0C7D9D', light: '#66AFE0', hcDark: '#00497a', hcLight: '#66AFE0' },
+  'settings.rowHoverBackground': plain(transparent('list.hoverBackground', 0.3), transparent('list.hoverBackground', 0.3)),
+  'titleBar.activeForeground': { dark: '#CCCCCC', light: '#333333', hcDark: '#FFFFFF', hcLight: '#292929' },
+  'titleBar.activeBackground': { dark: '#3C3C3C', light: '#DDDDDD', hcDark: '#000000', hcLight: '#FFFFFF' },
+  'titleBar.border': contrast(null, null),
+  'menubar.selectionForeground': 'titleBar.activeForeground',
+  'menubar.selectionBackground': both('toolbar.hoverBackground', null),
+  'menubar.selectionBorder': both(null, 'contrastActiveBorder'),
+  'commandCenter.foreground': 'titleBar.activeForeground',
+  'commandCenter.activeForeground': 'menubar.selectionForeground',
+  'commandCenter.background': plain('#FFFFFF0D', '#0000000D'),
+  'commandCenter.activeBackground': { dark: '#FFFFFF14', light: '#00000014', hcDark: 'menubar.selectionBackground', hcLight: 'menubar.selectionBackground' },
+  'commandCenter.border': both(transparent('titleBar.activeForeground', 0.2), 'contrastBorder'),
+  'commandCenter.activeBorder': both(transparent('titleBar.activeForeground', 0.3), 'titleBar.activeForeground'),
+  'modernUI.shellBackground': null,
+  'surface.background': { dark: 'sideBar.background', light: 'editor.background', hcDark: 'sideBar.background', hcLight: 'sideBar.background' },
+  'surface.border': both(opaque(transparent('foreground', 0.15), 'surface.background'), 'contrastBorder'),
+  'editor.border': 'surface.border',
+  'modernPanel.border': 'surface.border',
+  'modernSideBar.background': null,
+  'modernSideBar.foreground': null,
+  'modernSideBar.border': null,
+  'modernSash.gripForeground': both(transparent('foreground', 0.4), 'foreground'),
+  'modernTab.activeBackground': 'list.inactiveSelectionBackground',
+  'modernTab.activeForeground': oneOf('list.inactiveSelectionForeground', 'foreground'),
+  'modernTab.hoverBackground': 'list.hoverBackground',
+  'modernTab.hoverForeground': oneOf('list.hoverForeground', 'foreground'),
+  'modernActivityBar.background': 'activityBar.background',
+  'modernActivityBar.border': 'surface.border',
+  'modernActivityBarItem.activeBackground': 'modernTab.activeBackground',
+  'modernActivityBarItem.activeForeground': 'modernTab.activeForeground',
+  'modernActivityBarItem.hoverBackground': 'modernTab.hoverBackground',
+  'modernActivityBarItem.hoverForeground': 'modernTab.hoverForeground',
+  'jsonCode.blockBackground': plain(transparent('editor.foreground', 0.035), transparent('editor.foreground', 0.04)),
+};
+
+export class WorkbenchColors {
+  static ids = Object.keys(COLORS);
+
+  static register() {
+    for (const [id, defaults] of Object.entries(COLORS)) registerColor(id, defaults, id);
+  }
+}

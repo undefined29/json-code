@@ -1,0 +1,260 @@
+.jc-tab-bar {
+  --jc-tab-edge: var(--vscode-modernPanel-border, var(--jc-edge));
+  --jc-strip: var(--vscode-editorGroupHeader-tabsBackground);
+  position: relative;
+  display: flex;
+  flex: none;
+  height: var(--jc-tab-height);
+  margin: 0 -1px;
+  background: var(--jc-strip);
+}
+
+.jc-tab-bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--jc-tab-edge);
+  pointer-events: none;
+}
+
+.jc-tab-bar.no-tabs .jc-tabs {
+  visibility: hidden;
+}
+
+.jc-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.jc-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  max-width: 320px;
+  height: 100%;
+  padding: 1px 6px 1px 8px;
+  color: var(--vscode-tab-inactiveForeground);
+  cursor: pointer;
+}
+
+.jc-tab.fixed {
+  padding-right: 14px;
+}
+
+.jc-tab:not(.active)::before {
+  content: '';
+  position: absolute;
+  inset: 5px 2px 4px;
+  z-index: -1;
+  border-radius: var(--vscode-cornerRadius-small);
+}
+
+.jc-tab:not(.active):hover {
+  color: var(--vscode-tab-hoverForeground, var(--vscode-tab-inactiveForeground));
+}
+
+.jc-tab:not(.active):hover::before {
+  background: color-mix(in srgb, var(--vscode-foreground) 6%, var(--jc-strip));
+}
+
+.jc-tab:not(.active) + .jc-tab:not(.active)::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 8px);
+  left: 0;
+  width: 1px;
+  height: 16px;
+  background: var(--vscode-tab-divider, transparent);
+}
+
+.jc-tab.active {
+  z-index: 1;
+  padding: 0 5px 1px 7px;
+  border: 1px solid var(--jc-tab-edge);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-tab-activeForeground);
+}
+
+.jc-tab.active.fixed {
+  padding-right: 13px;
+}
+
+.jc-tab.active:first-child {
+  border-left: 0;
+  border-top-left-radius: 0;
+  padding-left: 8px;
+}
+
+.jc-workbench.compact .jc-tab.active {
+  border-radius: 4px 4px 0 0;
+}
+
+.jc-tab.active::before,
+.jc-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.jc-tab.active::before {
+  right: 100%;
+  background: radial-gradient(circle at 0 0, transparent 6.75px, var(--jc-tab-edge) 7.25px, var(--jc-tab-edge) 7.75px, var(--vscode-editor-background) 8.25px);
+}
+
+.jc-tab.active::after {
+  left: 100%;
+  background: radial-gradient(circle at 100% 0, transparent 6.75px, var(--jc-tab-edge) 7.25px, var(--jc-tab-edge) 7.75px, var(--vscode-editor-background) 8.25px);
+}
+
+.jc-tab.active:first-child::before {
+  display: none;
+}
+
+.jc-file-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--jc-file-color);
+}
+
+.jc-tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jc-tab-badge {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  font-size: 11px;
+}
+
+.jc-tab-dot {
+  display: grid;
+  place-items: center;
+  width: 8px;
+  font-size: 8px;
+}
+
+.jc-tab-close {
+  width: 20px;
+  height: 20px;
+  color: inherit;
+  visibility: hidden;
+}
+
+.jc-tab:hover .jc-tab-close,
+.jc-tab.active .jc-tab-close,
+.jc-tab.dirty .jc-tab-close,
+.jc-tab-close:focus-visible {
+  visibility: visible;
+}
+
+.jc-tab-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  padding: 0 5px;
+}
+
+.jc-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 22px;
+  padding: 0 16px;
+  overflow-x: auto;
+  background: var(--vscode-breadcrumb-background);
+  color: var(--vscode-breadcrumb-foreground);
+  scrollbar-width: none;
+}
+
+.jc-crumb {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  max-width: 260px;
+  height: 22px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jc-crumb-file {
+  cursor: default;
+}
+
+button.jc-crumb:hover,
+.jc-crumb.last {
+  color: var(--vscode-breadcrumb-focusForeground);
+}
+
+.jc-crumb-separator {
+  flex: none;
+  opacity: 0.7;
+}
+
+.jc-crumb-popover {
+  width: 380px;
+  max-width: calc(100% - 16px);
+  height: 340px;
+  padding: 4px 0;
+  background: var(--vscode-breadcrumbPicker-background);
+}
+
+.jc-panes {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.jc-workbench .jc-pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.jc-code {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.jc-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  flex: none;
+  margin: 4px 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--vscode-inputValidation-warningBorder, transparent);
+  border-radius: var(--vscode-cornerRadius-medium);
+  background: var(--vscode-inputValidation-warningBackground);
+  color: var(--vscode-inputValidation-warningForeground, var(--vscode-foreground));
+}

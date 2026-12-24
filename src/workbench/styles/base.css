@@ -1,0 +1,417 @@
+.jc-page,
+.jc-page body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: none;
+}
+
+.jc-workbench {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font: 13px/1.4 var(--jc-ui-font);
+  color: var(--vscode-foreground);
+  background: var(--jc-shell);
+  cursor: default;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.jc-workbench,
+.jc-workbench :is([class^='jc-'], [class*=' jc-'], kbd),
+.jc-workbench :is([class^='jc-'], [class*=' jc-'])::before,
+.jc-workbench :is([class^='jc-'], [class*=' jc-'])::after {
+  box-sizing: border-box;
+}
+
+.jc-workbench [hidden] {
+  display: none !important;
+}
+
+.jc-workbench button,
+.jc-workbench input,
+.jc-workbench select {
+  font: inherit;
+  color: inherit;
+}
+
+.jc-workbench a {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: none;
+}
+
+.jc-workbench a[href]:hover {
+  text-decoration: underline;
+}
+
+.jc-workbench :focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.jc-workbench ::selection {
+  background: var(--vscode-editor-selectionBackground);
+}
+
+.jc-workbench.dropping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: var(--vscode-editorGroup-dropBackground);
+  pointer-events: none;
+}
+
+.jc-icon-button,
+.jc-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--vscode-cornerRadius-small);
+  background: none;
+  cursor: pointer;
+}
+
+.jc-icon-button {
+  color: var(--vscode-icon-foreground);
+}
+
+.jc-icon-button:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+.jc-icon-button:active {
+  background: var(--vscode-toolbar-activeBackground, var(--vscode-toolbar-hoverBackground));
+}
+
+.jc-icon-button:disabled {
+  background: none;
+  cursor: default;
+  opacity: 0.4;
+}
+
+.jc-icon-button.checked {
+  background: var(--vscode-inputOption-activeBackground);
+  color: var(--vscode-inputOption-activeForeground);
+  box-shadow: inset 0 0 0 1px var(--vscode-inputOption-activeBorder, transparent);
+}
+
+.jc-button {
+  min-height: 26px;
+  padding: 4px 10px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: var(--vscode-cornerRadius-small);
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  cursor: pointer;
+}
+
+.jc-button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.jc-button.secondary {
+  border-color: var(--vscode-button-secondaryBorder, var(--vscode-button-border, transparent));
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground) !important;
+}
+
+.jc-button.secondary:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.jc-button:focus-visible {
+  outline-offset: 2px;
+}
+
+.jc-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.jc-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vscode-textLink-foreground) !important;
+  cursor: pointer;
+}
+
+.jc-link-button:hover {
+  text-decoration: underline;
+}
+
+.jc-input,
+.jc-select {
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 2px 6px;
+  border: 1px solid var(--vscode-input-border, var(--vscode-dropdown-border, transparent));
+  border-radius: var(--vscode-cornerRadius-small);
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground) !important;
+}
+
+.jc-input {
+  cursor: text;
+  user-select: text;
+}
+
+.jc-select {
+  padding: 2px 4px;
+  background: var(--vscode-dropdown-background);
+  color: var(--vscode-dropdown-foreground) !important;
+  cursor: pointer;
+}
+
+.jc-select option {
+  background: var(--vscode-dropdown-listBackground, var(--vscode-dropdown-background));
+  color: var(--vscode-dropdown-foreground);
+}
+
+.jc-input::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+.jc-input:focus,
+.jc-select:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.jc-input.invalid {
+  outline: 1px solid var(--vscode-inputValidation-errorBorder);
+}
+
+.jc-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.jc-checkbox {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--vscode-checkbox-border);
+  border-radius: var(--vscode-cornerRadius-small);
+  background: var(--vscode-checkbox-background);
+  color: var(--vscode-checkbox-foreground) !important;
+  cursor: pointer;
+}
+
+.jc-checkbox:checked::before {
+  content: '\eab2';
+  font: 16px/1 codicon;
+}
+
+.jc-toggle.codicon {
+  display: inline-flex;
+  border: 1px solid transparent;
+}
+
+.jc-toggle:hover {
+  background: var(--vscode-inputOption-hoverBackground);
+}
+
+.jc-toggle[aria-pressed='true'] {
+  border-color: var(--vscode-inputOption-activeBorder);
+  background: var(--vscode-inputOption-activeBackground);
+  color: var(--vscode-inputOption-activeForeground);
+}
+
+.jc-workbench kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 6px;
+  border: 1px solid var(--vscode-keybindingLabel-border);
+  border-bottom-color: var(--vscode-keybindingLabel-bottomBorder);
+  border-radius: var(--vscode-cornerRadius-small);
+  background: var(--vscode-keybindingLabel-background);
+  color: var(--vscode-keybindingLabel-foreground);
+  font: 11px/16px var(--jc-ui-font);
+  text-align: center;
+}
+
+.jc-workbench kbd:empty {
+  display: none;
+}
+
+.jc-match {
+  background: var(--vscode-editor-findMatchHighlightBackground);
+  border-radius: var(--vscode-cornerRadius-xSmall);
+}
+
+.jc-scroll::-webkit-scrollbar,
+.jc-list::-webkit-scrollbar,
+.jc-settings-list::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.jc-scroll::-webkit-scrollbar-corner,
+.jc-list::-webkit-scrollbar-corner,
+.jc-settings-list::-webkit-scrollbar-corner {
+  background: none;
+}
+
+.jc-scroll::-webkit-scrollbar-thumb,
+.jc-list::-webkit-scrollbar-thumb,
+.jc-settings-list::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  background-clip: padding-box;
+}
+
+.jc-scroll:hover::-webkit-scrollbar-thumb,
+.jc-list:hover::-webkit-scrollbar-thumb,
+.jc-list:focus::-webkit-scrollbar-thumb,
+.jc-settings-list::-webkit-scrollbar-thumb {
+  background-color: var(--vscode-scrollbarSlider-background);
+}
+
+.jc-scroll::-webkit-scrollbar-thumb:hover,
+.jc-list::-webkit-scrollbar-thumb:hover,
+.jc-settings-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+.jc-scroll::-webkit-scrollbar-thumb:active,
+.jc-list::-webkit-scrollbar-thumb:active,
+.jc-settings-list::-webkit-scrollbar-thumb:active {
+  background-color: var(--vscode-scrollbarSlider-activeBackground);
+}
+
+.jc-toasts {
+  position: absolute;
+  right: 8px;
+  bottom: 36px;
+  z-index: 2545;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 450px;
+  max-width: calc(100% - 16px);
+  pointer-events: none;
+}
+
+.jc-toast {
+  position: relative;
+  padding: 7px 6px 7px 12px;
+  border: 1px solid var(--vscode-notificationToast-border, var(--vscode-widget-border, transparent));
+  border-radius: var(--vscode-cornerRadius-large);
+  background: var(--vscode-notifications-background);
+  color: var(--vscode-notifications-foreground);
+  box-shadow: var(--vscode-shadow-lg);
+  animation: jc-rise 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+}
+
+@keyframes jc-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.jc-toast-row {
+  display: flex;
+  gap: 8px;
+  line-height: 22px;
+}
+
+.jc-toast-row > .codicon {
+  line-height: 22px !important;
+}
+
+.jc-toast-text {
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.jc-toast-info > div > .codicon-info {
+  color: var(--vscode-notificationsInfoIcon-foreground);
+}
+
+.jc-toast-warning > div > .codicon-warning {
+  color: var(--vscode-notificationsWarningIcon-foreground);
+}
+
+.jc-toast-error > div > .codicon-error {
+  color: var(--vscode-notificationsErrorIcon-foreground);
+}
+
+.jc-toast-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+
+.jc-popover {
+  position: absolute;
+  z-index: 45;
+  overflow: hidden;
+  border: 1px solid var(--vscode-widget-border, var(--vscode-editorWidget-border, transparent));
+  border-radius: var(--vscode-cornerRadius-large);
+  background: var(--vscode-editorWidget-background);
+  color: var(--vscode-editorWidget-foreground);
+  box-shadow: var(--vscode-shadow-lg);
+}
+
+.jc-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2575;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 35%);
+}
+
+.jc-record {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 440px;
+  max-width: 90%;
+  padding: 22px;
+  border: 1px solid var(--vscode-widget-border, transparent);
+  border-radius: var(--vscode-cornerRadius-large);
+  background: var(--vscode-editorWidget-background);
+  color: var(--vscode-editorWidget-foreground);
+  box-shadow: var(--vscode-shadow-xl);
+  text-align: center;
+}
+
+.jc-record p {
+  margin: 0;
+}
+
+.jc-workbench .jc-record-keys {
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.jc-record-warning {
+  min-height: 18px;
+  color: var(--vscode-editorWarning-foreground);
+}

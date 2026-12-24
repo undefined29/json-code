@@ -1,0 +1,28 @@
+{
+  "name": "json-code",
+  "version": "1.1.0",
+  "description": "VS Code-style JSON viewer and editor for the browser",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "watch": "node build/build.mjs --watch",
+    "zip": "node build/build.mjs --zip",
+    "release": "node build/build.mjs --release",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsonc-parser": "^3.3.1",
+    "monaco-editor": "^0.58.0",
+    "tm-themes": "^1.12.13",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  },
+  "overrides": {
+    "dompurify": "^3.5.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

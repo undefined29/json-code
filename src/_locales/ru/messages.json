@@ -1,0 +1,4 @@
+{
+  "description": { "message": "JSON в браузере выглядит и работает как в VS Code: темы, дерево структуры, поиск, таблицы, settings.json." },
+  "openEditor": { "message": "Открыть редактор JSON" }
+}

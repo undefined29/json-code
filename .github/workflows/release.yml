@@ -1,0 +1,52 @@
+name: Выпуск
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Узнать, новая ли это версия
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "number=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "Версия $version уже выпущена"
+          else
+            echo "isNew=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Проверить и собрать
+        if: steps.version.outputs.isNew
+        run: |
+          npm ci
+          npm test
+          npm run release
+
+      - name: Выпустить
+        if: steps.version.outputs.isNew
+        run: |
+          gh release create "v${{ steps.version.outputs.number }}" \
+            release/json-code.zip release/update.json \
+            --title "JSON Code ${{ steps.version.outputs.number }}" \
+            --notes-file release/notes.md \
+            --target "$GITHUB_SHA"

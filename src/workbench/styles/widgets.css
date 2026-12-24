@@ -1,0 +1,110 @@
+.jc-workbench .monaco-inputbox,
+.jc-workbench .monaco-findInput,
+.jc-workbench .monaco-select-box,
+.jc-workbench .monaco-action-bar .action-label,
+.jc-workbench .monaco-scrollable-element > .scrollbar > .slider,
+.jc-workbench .monaco-editor .minimap-slider .minimap-slider-horizontal,
+.jc-workbench .monaco-list .monaco-list-row:not(.separator) {
+  border-radius: var(--vscode-cornerRadius-small);
+}
+
+.jc-workbench .monaco-hover,
+.jc-workbench .monaco-editor .find-widget,
+.jc-workbench .editor-widget.suggest-widget,
+.jc-workbench .monaco-editor .parameter-hints-widget,
+.jc-workbench .monaco-editor .rename-box,
+.jc-workbench .colorpicker-widget {
+  border-radius: var(--vscode-cornerRadius-large);
+}
+
+.jc-workbench .quick-input-widget {
+  overflow: hidden;
+  border-radius: var(--vscode-cornerRadius-large);
+}
+
+.jc-workbench .editor-widget.suggest-widget {
+  overflow: hidden;
+}
+
+.jc-workbench .quick-input-list .quick-input-list-entry {
+  padding: 0 var(--vscode-spacing-size40);
+}
+
+.jc-workbench .quick-input-list .quick-input-list-entry .quick-input-list-entry-keybinding,
+.jc-workbench .quick-input-list .quick-input-list-entry-action-bar {
+  margin-right: 0;
+}
+
+.jc-workbench .monaco-diff-editor.side-by-side .editor.modified {
+  border-left: 1px solid var(--jc-edge);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+    .jc-workbench:not(.hc-black, .hc-light) {
+      --jc-glass: 80%;
+      --modern-ui-solid-menu-background: var(--vscode-menu-background);
+      --modern-ui-solid-quick-input-background: var(--vscode-quickInput-background);
+      --modern-ui-glass-menu-background: color-mix(in srgb, var(--vscode-menu-background) var(--jc-glass), transparent);
+      --jc-glass-quick-input: color-mix(in srgb, var(--vscode-quickInput-background) var(--jc-glass), transparent);
+      --jc-glass-hover: color-mix(in srgb, var(--vscode-editorHoverWidget-background) var(--jc-glass), transparent);
+      --jc-glass-widget: color-mix(in srgb, var(--vscode-editorWidget-background) var(--jc-glass), transparent);
+      --jc-glass-toast: color-mix(in srgb, var(--vscode-notifications-background) var(--jc-glass), transparent);
+
+      .quick-input-widget {
+        --vscode-quickInput-background: transparent;
+        --jc-glass-paint: var(--jc-glass-quick-input);
+      }
+
+      .quick-input-widget .monaco-tree-sticky-container {
+        --vscode-quickInput-background: var(--modern-ui-solid-quick-input-background);
+      }
+
+      .monaco-resizable-hover,
+      .monaco-hover {
+        --vscode-editorHoverWidget-background: transparent;
+        --jc-glass-paint: var(--jc-glass-hover);
+      }
+
+      .jc-popover {
+        --vscode-breadcrumbPicker-background: transparent;
+        --jc-glass-paint: var(--jc-glass-widget);
+      }
+
+      .jc-record {
+        background: transparent;
+        --jc-glass-paint: var(--jc-glass-widget);
+      }
+
+      .jc-toast {
+        background: transparent;
+        --jc-glass-paint: var(--jc-glass-toast);
+      }
+
+      .quick-input-widget,
+      .monaco-resizable-hover,
+      .monaco-hover:not(.monaco-resizable-hover > .monaco-hover),
+      .jc-popover,
+      .jc-record,
+      .jc-toast {
+        isolation: isolate;
+      }
+
+      .quick-input-widget::before,
+      .monaco-resizable-hover::before,
+      .monaco-hover:not(.monaco-resizable-hover > .monaco-hover)::before,
+      .jc-popover::before,
+      .jc-record::before,
+      .jc-toast::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--jc-glass-paint);
+        backdrop-filter: blur(12px);
+        pointer-events: none;
+      }
+    }
+  }
+}
